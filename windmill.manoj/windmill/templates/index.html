@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recycling Wind Turbine Blades using Bioresins</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        scroll-behavior: smooth;
+      }
+      /* Navbar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #1b5e20;
+        padding: 1rem 2rem;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .navbar h2 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      .navbar a {
+        margin-left: 15px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+      .navbar a:hover {
+        color: #a5d6a7;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 60vh; /* reduced from 90vh */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+      }
+
+      /* About Section */
+      .about {
+        padding: 60px 20px;
+        background: #c8e6c9;
+        text-align: center;
+      }
+      .about h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+      .about p {
+        max-width: 800px;
+        margin: auto;
+        font-size: 1.1rem;
+      }
+      .about-icons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+      }
+      .about-icons div {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #2e7d32;
+      }
+
+      /* Modules Section */
+      .modules {
+        padding: 60px 20px;
+        text-align: center;
+      }
+      .modules h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+      .card-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+      .card {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, background 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-10px);
+        background: #e0f2f1;
+      }
+
+      /* Features Section */
+      .features {
+        padding: 60px 20px;
+        background: #a5d6a7;
+      }
+      .features h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 30px;
+      }
+      .features ul {
+        list-style: none;
+        max-width: 600px;
+        margin: auto;
+        padding: 0;
+        font-size: 1.1rem;
+      }
+      .features li {
+        margin: 15px 0;
+        padding-left: 20px;
+        position: relative;
+      }
+      .features li::before {
+        content: "✔️";
+        position: absolute;
+        left: 0;
+      }
+
+      /* CTA */
+      .cta {
+        padding: 60px 20px;
+        text-align: center;
+        background: #66bb6a;
+        color: white;
+      }
+      .cta button {
+        padding: 15px 30px;
+        background: white;
+        border: none;
+        color: #2e7d32;
+        font-size: 1.2rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .cta button:hover {
+        background: #c8e6c9;
+      }
+
+      /* Footer */
+      .footer {
+        background: #1b5e20;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* Animations */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <h2>♻️ BioResin Project</h2>
+      <div>
+        <a href="#about">About</a>
+        <a href="#modules">Modules</a>
+        <a href="#features">Features</a>
+        <a href="#cta">Simulation</a>
+        <a href="{{ url_for('admin') }}">Admin</a>
+
+        <!-- Added Admin link -->
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      class="hero"
+      style="
+        background-color: white;
+        color: #1b5e20;
+        height: 60vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      "
+    >
+      <h1>Recycling Wind Turbine Blades using Bioresins</h1>
+      <p>Towards a greener and sustainable future</p>
+      <button onclick="document.getElementById('modules').scrollIntoView()">
+        Get Started
+      </button>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <h2>About the Project</h2>
+      <p>
+        Wind turbine blades are traditionally non-recyclable, creating massive
+        waste. Our project introduces bioresin technology, enabling blades to be
+        recycled into valuable materials for reuse. This process saves energy,
+        reduces landfill waste, and supports sustainability.
+      </p>
+      <div class="about-icons">
+        <div>🌍</div>
+        <div>⚡</div>
+        <div>🛠️</div>
+      </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section id="modules" class="modules">
+      <h2>Project Modules</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>Admin</h3>
+          <p>Enter blade length, width, weight & circumference.</p>
+        </div>
+        <div class="card">
+          <h3>Solver Analysis</h3>
+          <p>Calculate blade cuts, heating time & temperature.</p>
+        </div>
+        <div class="card">
+          <h3>Reclamation</h3>
+          <p>Extract fiberglass, carbon fiber & body oil.</p>
+        </div>
+        <div class="card">
+          <h3>Fabrication</h3>
+          <p>Use reclaimed materials to build new blades.</p>
+        </div>
+        <div class="card">
+          <h3>Assessment</h3>
+          <p>Test blade performance with AI (FNN).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <h2>Why This Project Matters</h2>
+      <ul>
+        <li>♻️ Eco-friendly recycling process</li>
+        <li>⚡ Saves energy and resources</li>
+        <li>🛠️ Uses AI (FNN) for blade testing</li>
+        <li>🔒 Secure data with Twofish encryption</li>
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="cta">
+      <h2>Ready to See the Recycling Process?</h2>
+      <button onclick="window.location.href='{{ url_for('admin') }}'">
+        Start Recycling Simulation
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Developed by [Your Team Name] | [College Name]</p>
+      <p>
+        <a href="#" style="color: #a5d6a7">GitHub Repo</a> |
+        <a href="#" style="color: #a5d6a7">Project Report</a>
+      </p>
+    </div>
+  </body>
+</html>
