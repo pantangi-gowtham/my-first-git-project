@@ -1,8 +1,0 @@
-Flask
-Flask-WTF
-pycryptodome
-reportlab
-pandas
-numpy
-scikit-learn
-tensorflow
